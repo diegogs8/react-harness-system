@@ -68,6 +68,35 @@ aparece en cuanto el subagente termina. Así puedes auditar paso a paso
 quién decidió qué — el contenido no circula por chat, vive en disco y
 queda versionado.
 
+## Skills
+
+Las skills viven en `.agents/skills/` y se auto-descubren al arrancar
+opencode. El `implementer` las carga según la naturaleza de la feature:
+
+- **`vercel-react-best-practices`** — 70+ reglas de Vercel Engineering
+  para React/Next.js. Cubre waterfalls, bundle, re-renders, rendering,
+  JS perf y patrones avanzados. Se carga en **toda** feature que
+  escriba código React/TS.
+- **`frontend-design`** — Principios de diseño de anthropics para UI
+  distintiva: dirección estética, tipografía deliberada, color con
+  variables CSS, motion intencional, complejidad proporcional a la
+  visión. Se carga cuando la feature introduce o rediseña superficie
+  visible.
+
+## MCPs
+
+El harness integra un MCP local de Playwright (`@playwright/mcp@latest`)
+configurado en `opencode.json` y restringido por el campo `tools` al
+`reviewer` únicamente:
+
+- **`playwright_*`** — Browser automation para verificar features de
+  UI en navegador real. El `reviewer` lo usa tras una implementación:
+  levanta `dist/` o el dev server que dejó el `implementer`, ejercita
+  el happy path y los edge cases (estado vacío, errores,
+  accesibilidad, responsive, persistencia) y reporta bugs con
+  severidad y screenshot. `leader` e `implementer` **no** tienen
+  acceso a este MCP.
+
 ## Estructura
 
 ```
