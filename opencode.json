@@ -1,0 +1,51 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "default_agent": "leader",
+  "agent": {
+    "leader": {
+      "prompt": "{file:./.opencode/agent/leader.md}",
+      "tools": {
+        "bash": true,
+        "read": true,
+        "glob": true,
+        "grep": true,
+        "task": true
+      }
+    },
+    "implementer": {
+      "prompt": "{file:./.opencode/agent/implementer.md}",
+      "tools": {
+        "bash": true,
+        "read": true,
+        "write": true,
+        "edit": true,
+        "glob": true,
+        "grep": true,
+        "skill": true
+      }
+    },
+    "reviewer": {
+      "prompt": "{file:./.opencode/agent/reviewer.md}",
+      "tools": {
+        "bash": true,
+        "read": true,
+        "glob": true,
+        "grep": true
+      }
+    }
+  },
+  "permission": {
+    "bash": {
+      "./init.sh": "allow",
+      "npm test": "allow",
+      "npm run lint": "allow",
+      "npm run typecheck": "allow",
+      "npx tsc --noEmit": "allow",
+      "npx vitest*": "allow",
+      "npx eslint*": "allow"
+    }
+  }
+}
