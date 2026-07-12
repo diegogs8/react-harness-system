@@ -27,7 +27,7 @@
 | `docs/verification.md`       | Cómo verificar que tu trabajo funciona                    | Antes de declarar una tarea como `done` |
 | `CHECKPOINTS.md`             | Criterios objetivos de "estado final correcto"            | Para auto-evaluarte |
 | `.opencode/agent/`           | Definiciones de subagentes (líder, implementador, revisor) | Si orquestas trabajo |
-| `.opencode/skill/`           | Skills disponibles (p. ej. `frontend-design`)             | Si implementas UI |
+| `.agents/skills/`            | Skills auto-descubiertas (`vercel-react-best-practices`, `frontend-design`) | Si implementas |
 | `src/`                       | Código de la aplicación (placeholder en la plantilla)      | Para implementar |
 | `tests/`                     | Tests automáticos (Vitest + React Testing Library)        | Para verificar |
 

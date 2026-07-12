@@ -36,3 +36,23 @@
   `.opencode/skill/`.
 - **Resultado:** `./init.sh` sigue verde. La skill está disponible
   para features con superficie visible.
+
+## 2026-07-12 — Skills migradas a `.agents/skills/` (vercel + frontend-design oficiales)
+
+- **Agente:** humano.
+- **Cambios:** la skill `.opencode/skill/frontend-design/` creada en la
+  sesión anterior fue eliminada por el humano. En su lugar se adoptan las
+  skills oficiales en `.agents/skills/`:
+  - `.agents/skills/vercel-react-best-practices/SKILL.md` (+ `AGENTS.md`
+    con la guía completa de 70+ reglas: waterfalls, bundle, re-renders,
+    rendering, JS perf).
+  - `.agents/skills/frontend-design/SKILL.md` (anthropics, sin mi envoltorio).
+  
+  `implementer.md` reescrito para cargar `vercel-react-best-practices`
+  siempre que la feature toque código React, y `frontend-design` cuando
+  además haya superficie visible nueva. `leader.md` actualizado para
+  indicar al implementer qué skills cargar según la tarea. `AGENTS.md`
+  y `README.md` apuntan ahora a `.agents/skills/`. Eliminada la carpeta
+  vacía `.opencode/skill/`.
+- **Resultado:** `./init.sh` debe seguir verde; las skills se descubren
+  automáticamente desde `.agents/skills/`.

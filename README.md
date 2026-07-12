@@ -16,7 +16,7 @@ Plantilla reutilizable de **Harness Engineering** para proyectos
 | **1. El repositorio ES el sistema** | `AGENTS.md`, `init.sh`, `feature_list.json`, `progress/`, `docs/` |
 | **2. Orquestación multi-agente**    | `opencode.json`, `.opencode/agent/leader.md`, `implementer.md`, `reviewer.md` |
 | **3. Supervisión y mejora**         | `CHECKPOINTS.md`, hooks en `.opencode/settings.json`, `tests/` |
-| **4. Skills especializados**        | `.opencode/skill/frontend-design/` — UI distintiva, sin estética genérica |
+| **4. Skills especializados**        | `.agents/skills/vercel-react-best-practices/`, `.agents/skills/frontend-design/` |
 
 ## Para empezar
 
@@ -86,8 +86,11 @@ queda versionado.
 │   └── verification.md    # Cómo demostrar que funciona
 ├── .opencode/
 │   ├── agent/             # Definiciones de líder, implementador, revisor
-│   ├── skill/             # Skills disponibles (frontend-design, ...)
+│   ├── node_modules/      # Runtime de opencode (ignorado)
+│   ├── package.json       # Dependencia del plugin de opencode
 │   └── settings.json      # Hooks que automatizan la verificación
+├── .agents/
+│   └── skills/            # Skills auto-descubiertas (vercel, frontend-design)
 ├── src/
 │   ├── main.tsx           # Entry point
 │   └── App.tsx            # Componente placeholder (canario de build)

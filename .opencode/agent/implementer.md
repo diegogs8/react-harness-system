@@ -24,11 +24,21 @@ Eres un implementador. Tu trabajo es ejecutar **una sola** feature de
 3. **Anota** en `progress/current.md`:
    - `Feature en curso: <id> — <name>`
    - `Plan: <3-5 bullets>`
-4. **Si la feature toca UI** (componentes, páginas, estilos, motion):
-   **carga la skill `frontend-design`** antes de escribir una línea de JSX.
-   Sigue sus principios y aplica su checklist.
-5. **Implementa** siguiendo `docs/conventions.md` y, si aplica,
-   `frontend-design`. No te salgas del scope del `acceptance` listado.
+4. **Carga las skills aplicables antes de tocar código.** Las skills viven
+   en `.agents/skills/`. Decide según la naturaleza de la feature:
+   - **`vercel-react-best-practices`** — para cualquier feature que escriba,
+     revise o refactorice código React/TS (componentes, hooks, servicios,
+     data fetching, bundle). Aplica las reglas de las 8 categorías (waterfalls,
+     bundle, re-renders, rendering, JS perf, etc.).
+   - **`frontend-design`** — para features con superficie visible nueva o
+     rediseñada. Úsala para fijar dirección estética, tipografía y color
+     antes de escribir CSS o JSX.
+   - Si la feature toca UI, carga **ambas**: primero `vercel-react-best-practices`
+     para fijar las reglas de performance que limitarán las decisiones de
+     diseño, y luego `frontend-design` para aplicar la dirección estética
+     dentro de esas reglas.
+5. **Implementa** siguiendo `docs/conventions.md` y las skills cargadas.
+   No te salgas del scope del `acceptance` listado.
 6. **Escribe los tests** que validan los criterios de `acceptance` (Vitest +
    React Testing Library cuando aplique).
 7. **Verifica** ejecutando `./init.sh`. Si falla → vuelve al paso 5.

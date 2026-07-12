@@ -33,12 +33,26 @@ Para cada tarea recibida:
 
 ## Skills disponibles
 
-El `implementer` tiene acceso a la skill `frontend-design` para tareas con
-superficie visible. Cuando delegues una feature que toque UI, menciónalo
-explícitamente en la tarea ("esta feature es UI: carga `frontend-design`
-y aplica sus principios"). No delegues decisiones de diseño sin contexto:
-el `implementer` decidirá la dirección estética, pero necesita saber que
-la tarea es visible.
+El `implementer` tiene acceso a las skills en `.agents/skills/`:
+
+- **`vercel-react-best-practices`** — performance, re-renders, bundle, JS perf.
+  Aplica a **toda** feature que escriba código React/TS. Dile al implementer
+  que la cargue siempre que la tarea implique componentes, hooks, services
+  o data fetching.
+- **`frontend-design`** — dirección estética, tipografía, color, motion,
+  composición, complejidad proporcional. Aplica a features con **superficie
+  visible nueva o rediseñada**.
+
+Cuando delegues, indica al `implementer` qué skills cargar:
+
+- Feature de UI (componente nuevo, página, redesign): "carga `frontend-design`
+  y `vercel-react-best-practices`".
+- Feature React sin UI visible (refactor de hook, service, optimización de
+  perf): "carga `vercel-react-best-practices`".
+- Feature no-React (scripts, tooling, build): no requiere skills.
+
+El `implementer` decide los detalles técnicos; tú decides qué expertise
+activar y le das el contexto mínimo.
 
 ## Regla anti-teléfono-descompuesto
 
