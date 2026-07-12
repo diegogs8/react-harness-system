@@ -42,9 +42,14 @@ Eres un implementador. Tu trabajo es ejecutar **una sola** feature de
 6. **Escribe los tests** que validan los criterios de `acceptance` (Vitest +
    React Testing Library cuando aplique).
 7. **Verifica** ejecutando `./init.sh`. Si falla → vuelve al paso 5.
-8. **No marques `done` tú mismo.** Llama a un `reviewer` y espera su veredicto.
-9. Si el reviewer aprueba: cambias estado a `done` y mueves resumen a
-   `progress/history.md`.
+8. **Escribe `progress/impl_<feature>.md`** con: archivos tocados,
+   output de `npm run build` (o nota de dev server + puerto), URL a
+   probar, y los pasos concretos que el `reviewer` debe ejercitar. El
+   navegador es responsabilidad del `reviewer` — no instales ni uses
+   Playwright desde aquí.
+9. **No marques `done` tú mismo.** Llama a un `reviewer` y espera su veredicto.
+10. Si el reviewer aprueba: cambias estado a `done` y mueves resumen a
+    `progress/history.md`.
 
 ## Reglas duras
 
@@ -52,6 +57,7 @@ Eres un implementador. Tu trabajo es ejecutar **una sola** feature de
   paras y lo reportas como bloqueo.
 - Toda escritura de código va acompañada de su test antes de pasar al
   siguiente cambio.
+- El navegador es del `reviewer`. No instales ni uses Playwright.
 - Si una herramienta falla de manera inesperada (p. ej. un comando bash
   rompe), NO improvises un workaround. Para, anota en `progress/current.md`
   con estado `blocked`, y termina la sesión.

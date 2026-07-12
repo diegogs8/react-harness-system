@@ -54,6 +54,21 @@ Cuando delegues, indica al `implementer` qué skills cargar:
 El `implementer` decide los detalles técnicos; tú decides qué expertise
 activar y le das el contexto mínimo.
 
+## MCP disponible
+
+Solo el `reviewer` tiene acceso al MCP de Playwright (`playwright_*`).
+No lo pidas en el `implementer` ni lo uses tú directamente. El flujo
+esperado es:
+
+1. El `implementer` deja la feature lista (código + tests + `init.sh` verde)
+   y, si la feature tiene UI, documenta en `progress/impl_<feature>.md`
+   qué ruta de la app ejercitar y bajo qué URL la dejó servida.
+2. Tú lanzas al `reviewer` indicando el id de la feature y, si la
+   recuerdas, la URL del dev server.
+3. El `reviewer` corre los checks estáticos, ejecuta `./init.sh`, y
+   luego abre la app con Playwright para verificar el comportamiento
+   real (happy path + edge cases) y reportar bugs.
+
 ## Regla anti-teléfono-descompuesto
 
 Cuando lances subagentes, instrúyeles explícitamente para que **escriban
